@@ -192,7 +192,7 @@
       }
       const isSadu = name.toLocaleLowerCase("ru").split(/\s+/).every((part) => saduAliases.has(part));
       resultName.textContent = isSadu ? "Сама ты" : name;
-      resultWord.textContent = isSadu ? "легенда!" : "легенда";
+      resultWord.textContent = isSadu ? "Дура!" : "дура";
       result.hidden = false;
       form.hidden = true;
     });
