@@ -134,6 +134,30 @@
 
     .again:hover { background: transparent; color: var(--rose-dark); }
 
+    .question-card {
+      margin-top: 36px;
+      padding-top: 28px;
+      border-top: 1px solid #eadfe0;
+    }
+
+    .question-card h2 {
+      margin: 0;
+      font-size: 25px;
+      font-weight: 400;
+    }
+
+    .question-card .intro { margin: 10px 0 20px; }
+
+    .answer {
+      margin: 20px 0 0;
+      color: var(--rose-dark);
+      font-size: clamp(24px, 6vw, 32px);
+      font-style: italic;
+      animation: arrive .45s ease-out both;
+    }
+
+    .answer[hidden] { display: none; }
+
     @keyframes arrive {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -160,6 +184,17 @@
       <p class="result-label">важное сообщение</p>
       <p class="result-name"><span id="result-name"></span> — <span id="result-word">дура</span></p>
       <button class="again" id="again" type="button">Ввести другое имя</button>
+    </section>
+
+    <section class="question-card">
+      <h2>Ещё один важный вопрос</h2>
+      <p class="intro">Спроси, каково быть фанаткой Саду.</p>
+      <form id="question-form">
+        <label for="question" class="visually-hidden">Твой вопрос</label>
+        <input id="question" name="question" type="text" maxlength="120" placeholder="Каково быть фанаткой Саду?" required>
+        <button type="submit">ПОЛУЧИТЬ ОТВЕТ</button>
+      </form>
+      <p class="answer" id="answer" aria-live="polite" hidden>Быть фанаткой Саду — безупречно.</p>
     </section>
   </main>
   <style>
@@ -202,6 +237,19 @@
       form.hidden = false;
       input.value = "";
       input.focus();
+    });
+
+    const questionForm = document.querySelector("#question-form");
+    const questionInput = document.querySelector("#question");
+    const answer = document.querySelector("#answer");
+
+    questionForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (!questionInput.value.trim()) {
+        questionInput.focus();
+        return;
+      }
+      answer.hidden = false;
     });
   </script>
 </body>
